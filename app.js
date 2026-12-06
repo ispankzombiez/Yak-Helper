@@ -1,6 +1,9 @@
 import { names, descriptions } from './species-info.js';
 import { setupLab } from './lab.js';
 import { setupLevelPlanner } from './level-planner.js';
+import { setupStatChecker } from './stat-checker.js';
+import { setupMatchups, setupFarmGuide, setupSkills, setupHunting } from './tools-views.js';
+import { THEMES, getTheme } from './themes.js';
 
 const $ = (selector) => document.querySelector(selector);
 const grid = $('#creature-grid');
@@ -9,8 +12,17 @@ const formulaDialog = $('#formula-dialog');
 let data;
 let selectLabSpecies = () => {};
 let selectLevelSpecies = () => {};
+let selectCheckSpecies = () => {};
 
-const pages = ['overview', 'creatures', 'stat-lab', 'level-calculator', 'about'];
+const pages = ['overview', 'creatures', 'stat-lab', 'stat-checker', 'level-calculator', 'matchups', 'farming', 'skills', 'hunting', 'about'];
+function keepActiveTabVisible() {
+  const nav = document.querySelector('.page-tabs');
+  const activeLink = nav.querySelector('[aria-current="page"]');
+  if (!activeLink) return;
+  const bounds = nav.getBoundingClientRect(), selected = activeLink.getBoundingClientRect();
+  if (selected.right > bounds.right) nav.scrollLeft += selected.right - bounds.right + 12;
+  else if (selected.left < bounds.left) nav.scrollLeft -= bounds.left - selected.left + 12;
+}
 function showPage() {
   const hash = location.hash.slice(1);
   const current = hash === 'top' ? 'overview' : pages.includes(hash) ? hash : 'creatures';
@@ -21,32 +33,95 @@ function showPage() {
     if (active) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
+  const mobileMenu = document.querySelector('#mobile-menu');
+  if (mobileMenu.open) {
+    mobileMenu.open = false;
+    mobileMenu.querySelector('summary').focus({ preventScroll: true });
+  }
+  const themeMenu = document.querySelector('#theme-menu');
+  if (themeMenu?.open) themeMenu.open = false;
+  keepActiveTabVisible();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 function navigateToPage(page) {
   if (!pages.includes(page)) return;
   if (location.hash !== `#${page}`) location.hash = page;
   showPage();
-  document.querySelector(`[data-page-link="${page}"]`)?.focus({ preventScroll: true });
+  document.querySelector(`.page-tabs [data-page-link="${page}"]`)?.focus({ preventScroll: true });
 }
 window.addEventListener('hashchange', showPage);
 showPage();
-
-const themeToggle = $('#theme-toggle');
-function updateThemeButton() {
-  const dark = document.documentElement.dataset.theme === 'dark';
-  themeToggle.setAttribute('aria-pressed', String(dark));
-  themeToggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
-  themeToggle.querySelector('[aria-hidden]').textContent = dark ? '☾' : '☀';
-  themeToggle.querySelector('.theme-label').textContent = dark ? 'Dark mode' : 'Light mode';
+const tabNav = document.querySelector('.page-tabs'), tabPrev = $('#tabs-prev'), tabNext = $('#tabs-next');
+function updateTabArrows() {
+  const overflow = tabNav.scrollWidth > tabNav.clientWidth + 1;
+  tabPrev.hidden = tabNext.hidden = !overflow;
+  tabPrev.disabled = tabNav.scrollLeft <= 1;
+  tabNext.disabled = tabNav.scrollLeft + tabNav.clientWidth >= tabNav.scrollWidth - 1;
 }
-themeToggle.addEventListener('click', () => {
-  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = next;
-  try { localStorage.setItem('yakhelper-theme', next); } catch { /* The toggle still works for this visit. */ }
-  updateThemeButton();
+const tabScrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+tabPrev.addEventListener('click', () => tabNav.scrollBy({ left: -220, behavior: tabScrollBehavior() }));
+tabNext.addEventListener('click', () => tabNav.scrollBy({ left: 220, behavior: tabScrollBehavior() }));
+tabNav.addEventListener('scroll', updateTabArrows, { passive: true });
+window.addEventListener('resize', () => {
+  updateTabArrows();
+  keepActiveTabVisible();
+  const menu = document.querySelector('#mobile-menu');
+  if (menu.open && window.matchMedia('(min-width: 901px)').matches) menu.open = false;
 });
-updateThemeButton();
+updateTabArrows();
+keepActiveTabVisible();
+document.fonts?.ready.then(() => { updateTabArrows(); keepActiveTabVisible(); });
+const mobileMenu = $('#mobile-menu');
+mobileMenu.addEventListener('click', (event) => {
+  const link = event.target.closest('a[data-page-link]');
+  if (link && location.hash === link.hash) {
+    event.preventDefault();
+    mobileMenu.open = false;
+    mobileMenu.querySelector('summary').focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+});
+document.addEventListener('click', (event) => { if (mobileMenu.open && !mobileMenu.contains(event.target)) mobileMenu.open = false; });
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && mobileMenu.open) {
+    mobileMenu.open = false;
+    mobileMenu.querySelector('summary').focus({ preventScroll: true });
+  }
+});
+
+const themeMenu = $('#theme-menu'), themeOptions = $('#theme-options'), themeSummary = themeMenu.querySelector('summary');
+themeOptions.innerHTML = `<legend>Choose a color theme</legend>${THEMES.map((theme) => `<label class="theme-option"><input type="radio" name="site-theme" value="${theme.id}"><span class="theme-swatch swatch-${theme.id}" aria-hidden="true"></span><span class="theme-option-copy"><strong>${theme.name}</strong><small>${theme.mode === 'dark' ? 'Dark' : 'Light'}</small></span></label>`).join('')}`;
+function applyTheme(id, persist = false) {
+  const theme = getTheme(id), root = document.documentElement;
+  root.dataset.palette = theme.id;
+  root.dataset.theme = theme.mode;
+  if (theme.id === 'dark' || theme.id === 'light') delete root.dataset.customTheme;
+  else root.dataset.customTheme = theme.id;
+  themeMenu.querySelector('.theme-current').textContent = theme.name;
+  themeSummary.setAttribute('aria-label', `Choose color theme, current theme: ${theme.name}`);
+  themeOptions.querySelector(`input[value="${theme.id}"]`).checked = true;
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', theme.chrome);
+  if (persist) {
+    try { localStorage.setItem('yakhelper-theme', theme.id); } catch { /* The choice still works for this visit. */ }
+  }
+}
+applyTheme(document.documentElement.dataset.palette);
+let themeChosenByPointer = false;
+themeOptions.addEventListener('pointerdown', () => { themeChosenByPointer = true; });
+themeOptions.addEventListener('keydown', () => { themeChosenByPointer = false; });
+themeOptions.addEventListener('change', (event) => {
+  if (!event.target.matches('input[name="site-theme"]')) return;
+  applyTheme(event.target.value, true);
+  if (themeChosenByPointer) {
+    themeMenu.open = false;
+    themeSummary.focus({ preventScroll: true });
+  }
+});
+window.addEventListener('storage', (event) => { if (event.key === 'yakhelper-theme') applyTheme(event.newValue); });
+document.addEventListener('click', (event) => { if (themeMenu.open && !themeMenu.contains(event.target)) themeMenu.open = false; });
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && themeMenu.open) { themeMenu.open = false; themeSummary.focus({ preventScroll: true }); }
+});
 $('#formula-button').addEventListener('click', () => formulaDialog.showModal());
 $('#formula-close').addEventListener('click', () => formulaDialog.close());
 formulaDialog.addEventListener('click', (event) => { if (event.target === formulaDialog) formulaDialog.close(); });
@@ -88,7 +163,7 @@ function renderDetail(id) {
   const habitats = habitatsFor(id);
   const skills = mon.skills.map((skillId) => ({ id: skillId, ...data.skills[skillId] })).filter((skill) => skill.name);
   const guaranteed = mon.guaranteed.map((skill) => data.skills[skill]?.name || title(skill));
-  $('#detail-content').innerHTML = `<div class="detail-top type-bg-${escapeHTML(mon.type)}"><button class="close-button" aria-label="Close details">×</button><div class="detail-portrait">${sprite(id, 'detail-sprite')}</div><div class="detail-heading"><span class="eyebrow">FIELD GUIDE &nbsp; / &nbsp; ${escapeHTML(mon.dexId)}</span><h2 id="detail-title">${escapeHTML(nameFor(id))}</h2><div class="card-tags"><span class="type-pill type-${escapeHTML(mon.type)}"><i></i>${escapeHTML(title(mon.type))}</span><span class="rarity">${escapeHTML(title(mon.rarity))} species</span></div><p>${mon.activityPattern ? `${escapeHTML(title(mon.activityPattern))} activity pattern` : 'Activity pattern not listed'}${!names[id] ? ' · No display name in the client' : ''}</p>${descriptions[id] ? `<p class="flavor-text">${escapeHTML(descriptions[id])}</p>` : ''}<p class="internal-id">Client species ID: ${escapeHTML(id)}</p></div></div>
+  $('#detail-content').innerHTML = `<button class="close-button" aria-label="Close details">×</button><div class="detail-top type-bg-${escapeHTML(mon.type)}"><div class="detail-portrait">${sprite(id, 'detail-sprite')}</div><div class="detail-heading"><span class="eyebrow">FIELD GUIDE &nbsp; / &nbsp; ${escapeHTML(mon.dexId)}</span><h2 id="detail-title">${escapeHTML(nameFor(id))}</h2><div class="card-tags"><span class="type-pill type-${escapeHTML(mon.type)}"><i></i>${escapeHTML(title(mon.type))}</span><span class="rarity">${escapeHTML(title(mon.rarity))} species</span></div><p>${mon.activityPattern ? `${escapeHTML(title(mon.activityPattern))} activity pattern` : 'Activity pattern not listed'}${!names[id] ? ' · No display name in the client' : ''}</p>${descriptions[id] ? `<p class="flavor-text">${escapeHTML(descriptions[id])}</p>` : ''}<p class="internal-id">Client species ID: ${escapeHTML(id)}</p></div></div>
     <div class="detail-main"><section><div class="detail-section-title"><div><span class="eyebrow">THE BASICS</span><h3>Base stats</h3></div><span class="tiny-note">Species values, not individual stats</span></div><div class="stats-grid">${[['HP',mon.baseHp,820],['ATK',mon.baseAtk,500],['DEF',mon.baseDef,390],['SPD',mon.baseSpd,270]].map(([label,value,max])=>`<div class="stat"><div><span>${label}</span><strong>${value}</strong></div><div class="stat-track"><span style="width:${Math.min(100, value/max*100)}%"></span></div></div>`).join('')}</div></section>
     <section><div class="detail-section-title"><div><span class="eyebrow">BUILT DIFFERENT</span><h3>Archetypes</h3></div></div><p class="section-note">Weights listed in the species configuration.</p><div class="archetype-list">${mon.archetypes.map((a)=>`<div><span>${escapeHTML(title(a.id))}</span><strong>${percent(a.weight)}</strong></div>`).join('')}</div></section>
     <section><div class="detail-section-title"><div><span class="eyebrow">CONFIGURATION SNAPSHOT</span><h3>Habitat pool entries</h3></div></div><p class="section-note">These are entries in one client configuration table, not a confirmed guide to current Safari spawns. Other game systems and newer rules may differ.</p>${habitats.length ? `<div class="habitat-list">${habitats.map((h)=>`<div class="habitat-row"><div><strong>${escapeHTML(title(h.habitat))}</strong><span>${escapeHTML(title(h.time))} · ${escapeHTML(title(h.disposition))} · configured threshold ${h.eligibleFrom}</span></div><div class="habitat-weight"><strong>${h.weight}</strong><span>pool weight</span></div></div>`).join('')}</div><p class="section-note">Pool category: ${habitats.map((h)=>escapeHTML(title(h.rarity))).join(', ')}. Relative weights are not overall spawn percentages; eligibility and other rules apply.</p>` : '<p class="section-note">No entry found in this configuration table. This does not mean the creature cannot be obtained elsewhere.</p>'}</section>
@@ -110,17 +185,26 @@ function renderDetail(id) {
   $('#skill-pool').addEventListener('change', renderSkills);
   $('.close-button').addEventListener('click', () => dialog.close());
   const compareButton = document.createElement('button');
+  const actions = document.createElement('div');
+  actions.className = 'detail-actions';
   compareButton.className = 'detail-lab-button';
   compareButton.type = 'button';
   compareButton.textContent = 'Compare in stat lab ↗';
   compareButton.addEventListener('click', () => { selectLabSpecies(id); dialog.close(); navigateToPage('stat-lab'); });
-  $('.detail-heading').append(compareButton);
+  actions.append(compareButton);
   const levelButton = document.createElement('button');
   levelButton.className = 'detail-lab-button';
   levelButton.type = 'button';
   levelButton.textContent = 'Calculate level costs ↗';
   levelButton.addEventListener('click', () => { selectLevelSpecies(id); dialog.close(); navigateToPage('level-calculator'); });
-  $('.detail-heading').append(levelButton);
+  actions.append(levelButton);
+  const checkButton = document.createElement('button');
+  checkButton.className = 'detail-lab-button';
+  checkButton.type = 'button';
+  checkButton.textContent = 'Check individual stats ↗';
+  checkButton.addEventListener('click', () => { selectCheckSpecies(id); dialog.close(); navigateToPage('stat-checker'); });
+  actions.append(checkButton);
+  $('.detail-top').append(actions);
   renderSkills();
   if (!dialog.open) dialog.showModal();
 }
@@ -136,6 +220,19 @@ async function init() {
     addOptions('#habitat-filter', Object.keys(data.habitats));
     selectLabSpecies = setupLab(data, nameFor);
     selectLevelSpecies = setupLevelPlanner(data, nameFor);
+    selectCheckSpecies = setupStatChecker(data, nameFor);
+    setupSkills(data, nameFor);
+    try {
+      const toolsResponse = await fetch('./game-tools-data.json');
+      if (!toolsResponse.ok) throw new Error(`Reference data request failed (${toolsResponse.status})`);
+      const toolsData = await toolsResponse.json();
+      setupMatchups(toolsData);
+      setupFarmGuide(data, toolsData, nameFor);
+      setupHunting(data, toolsData, nameFor);
+    } catch (error) {
+      ['#matchup-tool', '#farm-tool', '#hunting-tool'].forEach((selector) => { $(selector).textContent = 'Reference data could not be loaded. Please try reloading.'; });
+      console.error(error);
+    }
     document.querySelectorAll('[data-sprite]').forEach((element) => { element.style.backgroundImage = `url('${spriteURL(element.dataset.sprite)}')`; });
     renderCards();
   } catch (error) {

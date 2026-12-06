@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { LEVEL_CAPS, levelCharmCost, levelPlan } from '../level-cost.js';
+import { LEVEL_CAPS, levelCharmCost, levelPlan, analyzeInventory } from '../level-cost.js';
 
 const data = JSON.parse(await readFile(new URL('../yakkamon-catalog.json', import.meta.url), 'utf8'));
 // Totals sampled from the game client's level-cost functions, December 6, 2026.
@@ -31,9 +31,24 @@ test('caps, milestones, equal levels, and invalid ranges', () => {
   assert.deepEqual(LEVEL_CAPS, { fighter: 30, farmer: 10 });
   assert.deepEqual(levelCharmCost(data.species.slolie, 'fighter', 11), { 'grass.common': 3, 'grass.uncommon': 1 });
   assert.deepEqual(levelCharmCost(data.species.slolie, 'fighter', 21), { 'grass.common': 6, 'grass.uncommon': 1, 'grass.exotic': 1 });
+  assert.deepEqual(levelCharmCost(data.species.slolie, 'farmer', 4), { 'grass.common': 2 });
+  assert.deepEqual(levelCharmCost(data.species.slolie, 'farmer', 5), { 'grass.common': 2, 'grass.uncommon': 1 });
+  assert.deepEqual(levelCharmCost(data.species.slolie, 'farmer', 8), { 'grass.common': 3, 'grass.uncommon': 1, 'grass.exotic': 1 });
   assert.deepEqual(levelPlan(data.species.slolie, 'fighter', 10, 10), { total: {}, steps: [] });
   assert.throws(() => levelPlan(data.species.slolie, 'farmer', 1, 11), RangeError);
   assert.throws(() => levelPlan(data.species.slolie, 'fighter', 20, 10), RangeError);
   assert.throws(() => levelPlan(data.species.slolie, 'fighter', 1.5, 10), RangeError);
   assert.throws(() => levelPlan(null, 'fighter', 10, 10), RangeError);
+});
+test('inventory computes shortages and sequential maximum without mutating input', () => {
+  const owned = { 'grass.common': 7 };
+  const result = analyzeInventory(data.species.slolie, 'fighter', 1, 10, owned);
+  assert.deepEqual(result.required, { 'grass.common': 17 });
+  assert.deepEqual(result.missing, { 'grass.common': 10 });
+  assert.equal(result.maxLevel, 6);
+  assert.deepEqual(owned, { 'grass.common': 7 });
+  assert.equal(analyzeInventory(data.species.slolie, 'fighter', 1, 10, { 'grass.common': 17 }).maxLevel, 10);
+  assert.deepEqual(analyzeInventory(data.species.slolie, 'farmer', 1, 10, { 'grass.common': 21, 'grass.uncommon': 6, 'grass.exotic': 3 }).missing, {});
+  assert.throws(() => analyzeInventory(data.species.slolie, 'fighter', 1, 10, { 'grass.common': -1 }), RangeError);
+  assert.throws(() => analyzeInventory(data.species.slolie, 'fighter', 1, 10, { 'grass.common': 1.5 }), RangeError);
 });

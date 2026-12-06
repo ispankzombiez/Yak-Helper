@@ -1,0 +1,609 @@
+{
+  "source": {
+    "date": "2026-12-06",
+    "config": "config-D7Ok-rt6.js",
+    "nodes": "nodes-CuT-JccK.js",
+    "matchups": "specials-BoKePKuK.js",
+    "main": "main-DqZS2oMd.js"
+  },
+  "matchups": {
+    "dragon": {
+      "dragon": "NEUTRAL",
+      "water": "NEUTRAL",
+      "grass": "NEUTRAL",
+      "fire": "SUPER",
+      "rock": "NEUTRAL",
+      "wind": "SUPER",
+      "electric": "RESIST",
+      "dark": "SUPER",
+      "psychic": "NEUTRAL",
+      "spirit": "RESIST",
+      "normal": "RESIST",
+      "ice": "NEUTRAL",
+      "bug": "NEUTRAL"
+    },
+    "water": {
+      "dragon": "NEUTRAL",
+      "water": "NEUTRAL",
+      "grass": "RESIST",
+      "fire": "SUPER",
+      "rock": "SUPER",
+      "wind": "NEUTRAL",
+      "electric": "RESIST",
+      "dark": "NEUTRAL",
+      "psychic": "SUPER",
+      "spirit": "NEUTRAL",
+      "normal": "RESIST",
+      "ice": "RESIST",
+      "bug": "NEUTRAL"
+    },
+    "grass": {
+      "dragon": "SUPER",
+      "water": "SUPER",
+      "grass": "NEUTRAL",
+      "fire": "RESIST",
+      "rock": "SUPER",
+      "wind": "NEUTRAL",
+      "electric": "NEUTRAL",
+      "dark": "RESIST",
+      "psychic": "NEUTRAL",
+      "spirit": "SUPER",
+      "normal": "RESIST",
+      "ice": "NEUTRAL",
+      "bug": "RESIST"
+    },
+    "fire": {
+      "dragon": "RESIST",
+      "water": "RESIST",
+      "grass": "SUPER",
+      "fire": "NEUTRAL",
+      "rock": "SUPER",
+      "wind": "NEUTRAL",
+      "electric": "NEUTRAL",
+      "dark": "NEUTRAL",
+      "psychic": "RESIST",
+      "spirit": "NEUTRAL",
+      "normal": "NEUTRAL",
+      "ice": "SUPER",
+      "bug": "NEUTRAL"
+    },
+    "rock": {
+      "dragon": "RESIST",
+      "water": "NEUTRAL",
+      "grass": "RESIST",
+      "fire": "SUPER",
+      "rock": "NEUTRAL",
+      "wind": "NEUTRAL",
+      "electric": "SUPER",
+      "dark": "NEUTRAL",
+      "psychic": "RESIST",
+      "spirit": "NEUTRAL",
+      "normal": "NEUTRAL",
+      "ice": "SUPER",
+      "bug": "NEUTRAL"
+    },
+    "wind": {
+      "dragon": "RESIST",
+      "water": "NEUTRAL",
+      "grass": "RESIST",
+      "fire": "RESIST",
+      "rock": "SUPER",
+      "wind": "NEUTRAL",
+      "electric": "RESIST",
+      "dark": "NEUTRAL",
+      "psychic": "NEUTRAL",
+      "spirit": "NEUTRAL",
+      "normal": "NEUTRAL",
+      "ice": "NEUTRAL",
+      "bug": "SUPER"
+    },
+    "electric": {
+      "dragon": "NEUTRAL",
+      "water": "SUPER",
+      "grass": "NEUTRAL",
+      "fire": "NEUTRAL",
+      "rock": "RESIST",
+      "wind": "SUPER",
+      "electric": "NEUTRAL",
+      "dark": "SUPER",
+      "psychic": "NEUTRAL",
+      "spirit": "NEUTRAL",
+      "normal": "NEUTRAL",
+      "ice": "RESIST",
+      "bug": "RESIST"
+    },
+    "dark": {
+      "dragon": "NEUTRAL",
+      "water": "NEUTRAL",
+      "grass": "NEUTRAL",
+      "fire": "NEUTRAL",
+      "rock": "NEUTRAL",
+      "wind": "NEUTRAL",
+      "electric": "SUPER",
+      "dark": "NEUTRAL",
+      "psychic": "SUPER",
+      "spirit": "SUPER",
+      "normal": "NEUTRAL",
+      "ice": "NEUTRAL",
+      "bug": "RESIST"
+    },
+    "psychic": {
+      "dragon": "RESIST",
+      "water": "NEUTRAL",
+      "grass": "NEUTRAL",
+      "fire": "NEUTRAL",
+      "rock": "NEUTRAL",
+      "wind": "RESIST",
+      "electric": "NEUTRAL",
+      "dark": "RESIST",
+      "psychic": "NEUTRAL",
+      "spirit": "SUPER",
+      "normal": "NEUTRAL",
+      "ice": "NEUTRAL",
+      "bug": "SUPER"
+    },
+    "spirit": {
+      "dragon": "NEUTRAL",
+      "water": "NEUTRAL",
+      "grass": "SUPER",
+      "fire": "RESIST",
+      "rock": "NEUTRAL",
+      "wind": "NEUTRAL",
+      "electric": "NEUTRAL",
+      "dark": "RESIST",
+      "psychic": "RESIST",
+      "spirit": "NEUTRAL",
+      "normal": "SUPER",
+      "ice": "SUPER",
+      "bug": "NEUTRAL"
+    },
+    "normal": {
+      "dragon": "SUPER",
+      "water": "RESIST",
+      "grass": "NEUTRAL",
+      "fire": "NEUTRAL",
+      "rock": "NEUTRAL",
+      "wind": "NEUTRAL",
+      "electric": "NEUTRAL",
+      "dark": "SUPER",
+      "psychic": "NEUTRAL",
+      "spirit": "RESIST",
+      "normal": "NEUTRAL",
+      "ice": "NEUTRAL",
+      "bug": "NEUTRAL"
+    },
+    "ice": {
+      "dragon": "RESIST",
+      "water": "SUPER",
+      "grass": "NEUTRAL",
+      "fire": "NEUTRAL",
+      "rock": "NEUTRAL",
+      "wind": "RESIST",
+      "electric": "NEUTRAL",
+      "dark": "NEUTRAL",
+      "psychic": "NEUTRAL",
+      "spirit": "RESIST",
+      "normal": "SUPER",
+      "ice": "NEUTRAL",
+      "bug": "SUPER"
+    },
+    "bug": {
+      "dragon": "NEUTRAL",
+      "water": "RESIST",
+      "grass": "SUPER",
+      "fire": "NEUTRAL",
+      "rock": "RESIST",
+      "wind": "RESIST",
+      "electric": "SUPER",
+      "dark": "NEUTRAL",
+      "psychic": "NEUTRAL",
+      "spirit": "NEUTRAL",
+      "normal": "NEUTRAL",
+      "ice": "RESIST",
+      "bug": "NEUTRAL"
+    }
+  },
+  "irrigateTypes": ["water"],
+  "jobs": {
+    "normal": [
+      {
+        "job": "haul",
+        "level": 3
+      }
+    ],
+    "grass": [
+      {
+        "job": "regen",
+        "level": 3
+      }
+    ],
+    "water": [],
+    "fire": [
+      {
+        "job": "cook",
+        "level": 3
+      }
+    ],
+    "rock": [
+      {
+        "job": "dig",
+        "level": 3
+      }
+    ],
+    "wind": [],
+    "electric": [],
+    "bug": [
+      {
+        "job": "dig",
+        "level": 3
+      }
+    ],
+    "ice": [],
+    "dark": [],
+    "psychic": [],
+    "spirit": [],
+    "dragon": []
+  },
+  "jobNames": {
+    "regen": {
+      "name": "Regenerate",
+      "opensBy": "type"
+    },
+    "dig": {
+      "name": "Dig Seam",
+      "opensBy": "type"
+    },
+    "cook": {
+      "name": "Cooking",
+      "opensBy": "type"
+    },
+    "haul": {
+      "name": "Hauling",
+      "opensBy": "type"
+    },
+    "social": {
+      "name": "Socialise",
+      "opensBy": "skill"
+    }
+  },
+  "nodes": {
+    "tree": {
+      "resource": "wood",
+      "walkingTo": "Walking to tree",
+      "drawsIn": "Turns up on its own, drawn to your tree",
+      "name": "Oak Tree",
+      "full": 1,
+      "regenMs": 360000,
+      "regrowAmount": 1,
+      "staminaCost": 25,
+      "yield": 1,
+      "tickMs": 2000,
+      "regen": {
+        "label": "Regenerating the tree"
+      }
+    },
+    "bush": {
+      "resource": "berry",
+      "walkingTo": "Walking to bush",
+      "drawsIn": "Turns up on its own, drawn to your bush",
+      "name": "Berry Bush",
+      "full": 1,
+      "regenMs": 48000,
+      "regrowAmount": 1,
+      "staminaCost": 25,
+      "yield": 1,
+      "tickMs": 2000,
+      "regen": {
+        "label": "Regenerating the bush"
+      }
+    },
+    "stone": {
+      "resource": "stone",
+      "walkingTo": "Walking to rock",
+      "drawsIn": "Turns up on its own, drawn to your rock",
+      "name": "Boulder",
+      "full": 1,
+      "regenMs": 720000,
+      "regrowAmount": 1,
+      "staminaCost": 25,
+      "yield": 1,
+      "tickMs": 240000,
+      "requiresType": "rock",
+      "bottomless": true
+    },
+    "water": {
+      "resource": "water",
+      "walkingTo": "Walking to spring",
+      "drawsIn": "Turns up on its own, drawn to your spring",
+      "name": "Water Spring",
+      "full": 1,
+      "regenMs": 6000,
+      "regrowAmount": 1,
+      "staminaCost": 25,
+      "yield": 1,
+      "tickMs": 2000,
+      "requiresType": "water"
+    },
+    "clay": {
+      "resource": "clay",
+      "walkingTo": "Walking to clay pit",
+      "drawsIn": "Turns up on its own, drawn to your clay pit",
+      "name": "Clay Pit",
+      "full": 1,
+      "regenMs": null,
+      "regrowAmount": 0,
+      "staminaCost": 25,
+      "yield": 1,
+      "tickMs": 3000
+    }
+  },
+  "crops": {
+    "rockfruit": {
+      "resource": "rockfruit",
+      "noun": "rockfruit",
+      "name": "Rockfruit",
+      "cycleMs": 19800,
+      "budget": {
+        "grower": 25
+      },
+      "yield": 1
+    },
+    "grass": {
+      "resource": "grass",
+      "noun": "grass",
+      "name": "Grass|crop",
+      "cycleMs": 30000,
+      "budget": {
+        "grower": 25
+      },
+      "yield": 1
+    },
+    "psycrop": {
+      "resource": "psycrop",
+      "noun": "psycrops",
+      "name": "Psycrops",
+      "cycleMs": 135000,
+      "budget": {
+        "grower": 25
+      },
+      "yield": 1
+    },
+    "firefruit": {
+      "resource": "firefruit",
+      "noun": "firefruit",
+      "name": "Firefruit",
+      "cycleMs": 26000,
+      "budget": {
+        "grower": 25,
+        "partner": 25
+      },
+      "yield": 1,
+      "base": "rockfruit"
+    },
+    "chargrass": {
+      "resource": "chargrass",
+      "noun": "chargrass",
+      "name": "Chargrass",
+      "cycleMs": 30000,
+      "budget": {
+        "grower": 25,
+        "partner": 25
+      },
+      "yield": 1,
+      "base": "grass"
+    },
+    "crystalcrop": {
+      "resource": "crystalcrop",
+      "noun": "crystal crops",
+      "name": "Crystal Crops",
+      "cycleMs": 1260000,
+      "budget": {
+        "grower": 25,
+        "partner": 25
+      },
+      "yield": 1,
+      "base": "psycrop"
+    },
+    "embercrop": {
+      "resource": "embercrop",
+      "noun": "ember crops",
+      "name": "Ember Crops",
+      "cycleMs": 810000,
+      "budget": {
+        "grower": 25,
+        "partner": 25
+      },
+      "yield": 1,
+      "base": "psycrop"
+    }
+  },
+  "nativePools": {
+    "clover": [
+      {
+        "species": "spudling",
+        "time": "any"
+      },
+      {
+        "species": "blazhos",
+        "time": "any"
+      },
+      {
+        "species": "abab",
+        "time": "any"
+      },
+      {
+        "species": "aratapata",
+        "time": "any"
+      },
+      {
+        "species": "waddla",
+        "time": "any"
+      },
+      {
+        "species": "slolie",
+        "time": "any"
+      },
+      {
+        "species": "woolix",
+        "time": "night"
+      },
+      {
+        "species": "aratabota",
+        "time": "any"
+      },
+      {
+        "species": "burrivul",
+        "time": "any"
+      },
+      {
+        "species": "bandore",
+        "time": "night"
+      },
+      {
+        "species": "pandore",
+        "time": "any"
+      }
+    ],
+    "bramble": [
+      {
+        "species": "pebbail",
+        "time": "night"
+      },
+      {
+        "species": "placeholder25",
+        "time": "day"
+      },
+      {
+        "species": "arok",
+        "time": "any"
+      },
+      {
+        "species": "placeholder43",
+        "time": "any"
+      },
+      {
+        "species": "squimol",
+        "time": "any"
+      },
+      {
+        "species": "spidillo",
+        "time": "any",
+        "share": 0.2
+      },
+      {
+        "species": "placeholder13",
+        "time": "any",
+        "share": 0.2
+      },
+      {
+        "species": "placeholder36",
+        "time": "night",
+        "share": 0.15
+      },
+      {
+        "species": "aratabota",
+        "time": "any"
+      },
+      {
+        "species": "orodoron",
+        "time": "any"
+      },
+      {
+        "species": "bruin",
+        "time": "any",
+        "share": 0.2
+      },
+      {
+        "species": "placeholder33",
+        "time": "any",
+        "share": 0.15
+      }
+    ],
+    "mistmere": [
+      {
+        "species": "chubbo",
+        "time": "day"
+      },
+      {
+        "species": "bandore",
+        "time": "night"
+      },
+      {
+        "species": "slolie",
+        "time": "any"
+      },
+      {
+        "species": "aratabota",
+        "time": "any"
+      },
+      {
+        "species": "buiqs",
+        "time": "any",
+        "share": 0.15
+      },
+      {
+        "species": "placeholder32",
+        "time": "any",
+        "share": 0.15
+      },
+      {
+        "species": "placeholder49",
+        "time": "any",
+        "share": 0.15
+      },
+      {
+        "species": "soggog",
+        "time": "any",
+        "share": 0.15,
+        "schedule": {
+          "phase": "night",
+          "every": 3
+        }
+      },
+      {
+        "species": "placeholder7",
+        "time": "any",
+        "share": 0.15
+      },
+      {
+        "species": "placeholder24",
+        "time": "any",
+        "share": 0.2
+      },
+      {
+        "species": "placeholder48",
+        "time": "any",
+        "share": 0.15
+      },
+      {
+        "species": "woogett",
+        "time": "any",
+        "share": 0.15,
+        "schedule": {
+          "phase": "day",
+          "every": 4
+        }
+      }
+    ]
+  },
+  "huntingStocks": {
+    "bandMs": 28800000,
+    "intervalMs": {
+      "common": 1800000,
+      "uncommon": 14400000,
+      "exotic": 28800000
+    },
+    "capacity": {
+      "common": 9,
+      "uncommon": 3,
+      "exotic": 2
+    },
+    "vipCapacity": 2,
+    "nativeWeight": 3,
+    "scattered": {
+      "common": false,
+      "uncommon": true,
+      "exotic": true
+    }
+  }
+}

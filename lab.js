@@ -1,4 +1,5 @@
 import { projectFighter, growthGrade, fighterGeneBounds, fighterGradeBounds } from './analytics.js';
+import { LEVEL_CAPS } from './level-cost.js';
 
 const escapeHTML = (text) => String(text ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const title = (text) => String(text).replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\b\w/g, (letter) => letter.toUpperCase());
@@ -9,7 +10,7 @@ export function setupLab(data, nameFor) {
   let rollScope = 'grade';
   const species = Object.entries(data.species).sort((a, b) => a[1].dexId.localeCompare(b[1].dexId));
   const options = species.map(([id, mon]) => `<option value="${escapeHTML(id)}">${escapeHTML(mon.dexId)} · ${escapeHTML(nameFor(id))}</option>`).join('');
-  grid.innerHTML = ['A', 'B'].map((side) => `<div class="lab-card" data-side="${side}"><div class="lab-card-top"><span class="eyebrow">COMPARISON ${side}</span><span class="lab-letter">${side}</span></div><label>Species<select class="lab-species" aria-label="Species ${side}">${options}</select></label><div class="lab-fields"><label>Archetype<select class="lab-archetype" aria-label="Archetype ${side}"></select></label><label>Fighter level<input class="lab-level" type="number" min="1" max="60" step="1" value="20" required aria-label="Fighter level ${side}"></label><label>Growth roll (%)<input class="lab-growth" type="number" min="35" max="100" step="1" value="70" required aria-label="Growth roll ${side}"></label></div><p class="lab-card-note"></p></div>`).join('');
+  grid.innerHTML = ['A', 'B'].map((side) => `<div class="lab-card" data-side="${side}"><div class="lab-card-top"><span class="eyebrow">COMPARISON ${side}</span><span class="lab-letter">${side}</span></div><label>Species<select class="lab-species" aria-label="Species ${side}">${options}</select></label><div class="lab-fields"><label>Archetype<select class="lab-archetype" aria-label="Archetype ${side}"></select></label><label>Fighter level<input class="lab-level" type="number" min="1" max="${LEVEL_CAPS.fighter}" step="1" value="20" required aria-label="Fighter level ${side}"></label><label>Growth roll (%)<input class="lab-growth" type="number" min="35" max="100" step="1" value="70" required aria-label="Growth roll ${side}"></label></div><p class="lab-card-note"></p></div>`).join('');
   const cards = [...grid.querySelectorAll('.lab-card')];
   cards[0].querySelector('.lab-species').value = 'spudling';
   cards[1].querySelector('.lab-species').value = 'slolie';
@@ -28,7 +29,7 @@ export function setupLab(data, nameFor) {
       const level = Number(levelField.value);
       const growth = Number(growthField.value);
       if (!levelField.value || !growthField.value || !levelField.validity.valid || !growthField.validity.valid) {
-        card.querySelector('.lab-card-note').textContent = 'Enter a whole level from 1–60 and a whole growth value from 35–100%.';
+        card.querySelector('.lab-card-note').textContent = `Enter a whole level from 1–${LEVEL_CAPS.fighter} and a whole growth value from 35–100%.`;
         return null;
       }
       card.querySelector('.lab-card-note').textContent = `${title(mon.type)} · ${title(mon.rarity)} species · ${growthGrade(growth / 100)} growth band`;

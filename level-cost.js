@@ -57,3 +57,24 @@ export function levelPlan(mon, role, from, to) {
   }
   return { total, steps };
 }
+
+export function analyzeInventory(mon, role, from, to, owned) {
+  const { total: required } = levelPlan(mon, role, from, to);
+  if (!owned || typeof owned !== 'object' || Object.values(owned).some((value) => !Number.isSafeInteger(value) || value < 0)) {
+    throw new RangeError('Charm quantities must be non-negative whole numbers.');
+  }
+  const missing = {};
+  for (const [key, count] of Object.entries(required)) {
+    const shortfall = count - (owned[key] ?? 0);
+    if (shortfall > 0) missing[key] = shortfall;
+  }
+  const remaining = { ...owned };
+  let maxLevel = from;
+  while (maxLevel < LEVEL_CAPS[role]) {
+    const cost = levelCharmCost(mon, role, maxLevel + 1);
+    if (Object.entries(cost).some(([key, count]) => (remaining[key] ?? 0) < count)) break;
+    for (const [key, count] of Object.entries(cost)) remaining[key] -= count;
+    maxLevel++;
+  }
+  return { required, missing, maxLevel };
+}
