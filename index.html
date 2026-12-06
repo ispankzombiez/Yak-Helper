@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183f36">
+  <meta name="description" content="An independent field guide to Yakkamon creatures, skills, stats, and habitats.">
+  <title>Yak Helper — Yakkamon Field Guide</title>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('yakhelper-theme') === 'light' ? 'light' : 'dark'; } catch { document.documentElement.dataset.theme = 'dark'; }</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#overview" aria-label="Yak Helper home"><span class="brand-icon">✳</span><span>yak<span class="brand-accent">helper</span><small>THE UNOFFICIAL FIELD GUIDE</small></span></a>
+      <div class="header-actions"><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" aria-pressed="true"><span aria-hidden="true">☾</span> <span class="theme-label">Dark mode</span></button><a class="game-link" href="https://yakkamon.com/play" target="_blank" rel="noreferrer">Play Yakkamon ↗</a></div>
+    </div>
+    <nav class="page-tabs" aria-label="Main navigation"><a href="#overview" data-page-link="overview">Overview</a><a class="active" href="#creatures" data-page-link="creatures" aria-current="page">Creatures</a><a href="#stat-lab" data-page-link="stat-lab">Stat Lab</a><a href="#level-calculator" data-page-link="level-calculator">Level Calculator</a><a href="#about" data-page-link="about">About</a></nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="overview" data-page hidden>
+      <div class="hero-inner">
+        <div class="hero-copy"><span class="eyebrow light"><span class="status-dot"></span> YOUR COMPANION IN THE WILD</span><h1>Know your<br><em>Yakkamon.</em></h1><p>Meet the creatures, explore their potential, and find your next favorite. Your field guide to the world of Yakkamon.</p><a class="hero-button" href="#creatures">Explore the index <span>↘</span></a></div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-sprite sprite" data-sprite="spudling"></div><div class="floating-tag tag-one">✦ &nbsp; LITTLE LEGENDS</div><div class="floating-tag tag-two">#002 &nbsp; CONKAR</div><div class="spark spark-one">✳</div><div class="spark spark-two">✧</div></div>
+      </div>
+      <div class="hero-bottom"><span>AN UNOFFICIAL PLAYER RESOURCE</span><span>MADE FOR CURIOUS TRAINERS &nbsp; ✦</span></div>
+    </section>
+
+    <section class="index-section" id="creatures" data-page>
+      <div class="section-heading"><div><span class="eyebrow">THE FIELD GUIDE &nbsp; / &nbsp; 01</span><h2>Creature index<span class="heading-dot">.</span></h2><p>Get to know the Yakkamon and what makes each one unique.</p></div><div class="collection-count"><strong id="total-count">—</strong><span>CREATURES<br>IN THE CLIENT</span></div></div>
+      <div class="toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Search creatures</span><input id="search" type="search" placeholder="Search by name, type, or skill..."><kbd>/</kbd></label><div class="filters"><label><span class="sr-only">Filter by type</span><select id="type-filter"><option value="">All types</option></select></label><label><span class="sr-only">Filter by rarity</span><select id="rarity-filter"><option value="">All rarities</option></select></label><label><span class="sr-only">Filter by configured habitat pool</span><select id="habitat-filter"><option value="">All config pools</option></select></label></div></div>
+      <p class="config-pool-note">Config-pool filters reflect one client table, not verified current Safari locations.</p>
+      <div class="results-line"><span id="results-count" aria-live="polite">Loading creatures...</span><label class="placeholder-toggle"><input type="checkbox" id="named-only"> Named creatures only</label></div>
+      <div class="creature-grid" id="creature-grid"></div><div class="empty-state" id="empty-state" hidden>No creatures match those filters. Try another search.</div>
+    </section>
+
+    <section class="lab-section" id="stat-lab" data-page hidden>
+      <div class="section-heading"><div><span class="eyebrow">THE FIELD GUIDE &nbsp; / &nbsp; 02</span><h2>Fighter stat lab<span class="heading-dot">.</span></h2><p>Explore how species, archetype, level, and growth value affect a fighter’s projected stats.</p></div><button type="button" class="lab-badge" id="formula-button" aria-haspopup="dialog">CLIENT FORMULA &nbsp; ⓘ</button></div>
+      <div class="lab-note"><strong>A controlled comparison, not your exact Yakkamon.</strong> The input is the exact growth roll, converted using the client’s species and rarity rules. The comparison table assumes neutral genes; the ranges below explore individual gene variation. Special overrides, equipment, skills, and other bonuses are excluded.</div>
+      <div class="lab-grid" id="lab-grid"></div>
+      <div class="lab-results" id="lab-results" aria-live="polite"></div>
+      <p class="lab-source">Formula checked against the December 6, 2026 Yakkamon client. This is a fighter-only model; farmer progression uses different rules.</p>
+    </section>
+
+    <section class="level-section" id="level-calculator" data-page hidden>
+      <div class="section-heading"><div><span class="eyebrow">THE FIELD GUIDE &nbsp; / &nbsp; 03</span><h2>Level calculator<span class="heading-dot">.</span></h2><p>Plan the charms needed to bring any Yakkamon to its target level.</p></div><span class="level-source-badge">CHARM COST PLANNER</span></div>
+      <div class="level-note"><strong>Plan before you spend.</strong> Select the creature’s actual role and levels. Costs reflect the December 6, 2026 client; the planner does not read your inventory or spend charms.</div>
+      <div id="level-planner"></div>
+      <p class="level-source">Current client caps: fighter level 30 and farmer level 10. Type substitutions and rarity multipliers are included. Game rules may change. <a href="https://yakkamon.com/assets/main-DqZS2oMd.js" target="_blank" rel="noreferrer">View client source ↗</a></p>
+    </section>
+
+    <section class="about" id="about" data-page hidden><div><span class="eyebrow">A NOTE FROM THE FIELD</span><h2>Curiosity, backed by data<span class="heading-dot">.</span></h2><p>Yak Helper is an independent fan project built from data delivered to the Yakkamon game client. Game data can change, and the client may not contain the full server-side rules.</p></div><div class="about-notes"><div><span>01</span><p><strong>Stats are a starting point</strong>Base stats are species values, not the final stats of an individual Yakkamon.</p></div><div><span>02</span><p><strong>Possible doesn’t mean guaranteed</strong>Skill pools and encounter weights aren’t the same as actual spawn probabilities.</p></div><div><span>03</span><p><strong>A snapshot, not a live feed</strong>Client data extracted December 6, 2026. Entries without an in-game name are labeled as placeholders.</p></div></div></section>
+  </main>
+  <footer><span class="footer-brand">✳ &nbsp; yakhelper</span><span>Independent fan project · Not affiliated with Yakkamon</span><a href="https://yakkamon.com/play" target="_blank" rel="noreferrer">Visit the game ↗</a></footer>
+
+  <dialog id="detail-dialog" aria-labelledby="detail-title"><div id="detail-content"></div></dialog>
+  <dialog id="formula-dialog" aria-labelledby="formula-title">
+    <div class="formula-panel">
+      <button type="button" class="formula-close" id="formula-close" aria-label="Close formula explanation">×</button>
+      <span class="eyebrow">UNDER THE HOOD</span>
+      <h2 id="formula-title">How the stat lab works<span class="heading-dot">.</span></h2>
+      <p class="formula-intro">A simplified fighter projection based on the Yakkamon client snapshot from December 6, 2026.</p>
+      <ol class="formula-steps">
+        <li><strong>Start with the growth roll.</strong><span>The entered percentage is a value within a letter-grade range—not the final multiplier or a probability. The client combines it with species rarity and archetype to calculate a multiplier.</span></li>
+        <li><strong>Shape the species stats.</strong><span>Each species base value is multiplied by its archetype factor and the calculated growth multiplier. The comparison table uses neutral genes; the roll ranges model the client’s randomized gene modifiers.</span></li>
+        <li><strong>Apply fighter level scaling.</strong><span>HP, ATK, DEF, and SPD use different level curves and rounding. Fighter bonuses of 10% at level 10 and another 10% at level 20 are included.</span></li>
+      </ol>
+      <div class="formula-warning"><strong>What’s not included</strong><p>The ranges don’t identify an individual’s actual genes or predict their probability. Special per-stat or variant modifiers, equipment, skills, and other bonuses are excluded. Farmers use different rules. Values may change with game updates; private server rules can’t be verified here.</p></div>
+      <p class="formula-source">Sources: <a href="https://yakkamon.com/assets/config-D7Ok-rt6.js" target="_blank" rel="noreferrer">client stat configuration ↗</a> and <a href="https://yakkamon.com/assets/nodes-CuT-JccK.js" target="_blank" rel="noreferrer">level scaling ↗</a>. These versioned files may change.</p>
+    </div>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
