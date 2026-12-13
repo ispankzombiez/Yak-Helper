@@ -256,3 +256,157 @@ html[data-theme="dark"] .definition-examples button{background:#21372b;border-co
 html[data-theme="dark"] .definition-examples button:hover{background:#304b35}
 html[data-custom-theme] .definition-examples button{background:var(--theme-field);border-color:var(--theme-border);color:var(--theme-text)}
 .brand-hyphen{color:#9a6806}html[data-theme="dark"] .brand-hyphen{color:#f4c75e}
+
+/* A field guide inspired by the /play UI: soft panels, ink outlines and sunny controls. */
+html{
+  --yak-bg:#edf3df;--yak-nav:#f8f6e8;--yak-panel:#fffdf4;--yak-field:#f5f4e9;
+  --yak-ink:#263e32;--yak-muted:#586f60;--yak-edge:#80977d;--yak-accent:#f6c94e;
+  --yak-tint:#e7f0dc;--yak-shadow:#263e3240;--yak-heading:#274b35;
+  font-family:'Balsamiq Sans',sans-serif;background:var(--yak-bg);color:var(--yak-ink)
+}
+html[data-theme="dark"]{
+  --yak-bg:#102824;--yak-nav:#183a32;--yak-panel:#25473c;--yak-field:#1c3c33;
+  --yak-ink:#f4f3df;--yak-muted:#d1dfcd;--yak-edge:#537a5f;--yak-accent:#ffd15a;
+  --yak-tint:#315743;--yak-shadow:#07191380;--yak-heading:#ffdc76;
+  background:var(--yak-bg);color:var(--yak-ink)
+}
+html[data-custom-theme="ocean"]{--yak-bg:#102a36;--yak-nav:#173b48;--yak-panel:#234957;--yak-field:#1b3c49;--yak-ink:#eaf5ee;--yak-muted:#c6dde0;--yak-edge:#56838a;--yak-accent:#ffd15a;--yak-tint:#2e5862;--yak-shadow:#071c2680;--yak-heading:#ffdc76}
+html[data-custom-theme="twilight"]{--yak-bg:#251c31;--yak-nav:#332640;--yak-panel:#493752;--yak-field:#3a2b47;--yak-ink:#f9edf1;--yak-muted:#e4d3df;--yak-edge:#816882;--yak-accent:#ffd15a;--yak-tint:#5b4361;--yak-shadow:#130c1a80;--yak-heading:#ffdc76}
+html[data-custom-theme="sand"]{--yak-bg:#f3ead4;--yak-nav:#fff6e2;--yak-panel:#fffbef;--yak-field:#f8efdc;--yak-ink:#4b3b29;--yak-muted:#74634a;--yak-edge:#bd9e72;--yak-accent:#f5c955;--yak-tint:#f1e2c2;--yak-shadow:#56402c40;--yak-heading:#66462c}
+body{font-family:'Balsamiq Sans',sans-serif;background:radial-gradient(ellipse at 50% 0%,var(--yak-tint),transparent 560px),var(--yak-bg);color:var(--yak-ink)}
+button,input,select,textarea{font-family:inherit}
+:is(.brand,.section-heading h2,.about h2,.hero h1,.hero-button,.card-title h3,.detail-heading h2,.detail-section-title h3,.tool-card h3,.lab-result-heading h3,.level-input-card h3,.level-output h3,.formula-panel h2,.roll-card-heading strong,.theme-option-copy strong){font-family:'Grandstander',sans-serif}
+:is(.eyebrow,.tool-muted,.tool-note,.tool-meta,.search-box input,.skill-search input,.definition-examples button){font-family:'Balsamiq Sans',sans-serif}
+
+html .topbar{background:var(--yak-nav);border-bottom:3px solid var(--yak-edge);box-shadow:0 4px 0 var(--yak-shadow)}
+.topbar-inner{height:76px}
+html .brand{gap:10px;font-family:'Grandstander',sans-serif;font-weight:900;letter-spacing:-.8px;color:var(--yak-ink)}
+html .brand-icon{display:grid;place-items:center;flex:none;width:39px;height:39px;border:2px solid #263d2c;border-radius:13px;background:#a9d77b;color:#294a31;font-size:26px;box-shadow:0 3px 0 #263d2c80}
+html .brand-accent{color:#a7d47c}html[data-theme="light"] .brand-accent{color:#45834e}
+html .brand-hyphen{color:var(--yak-accent)}
+html .brand small{font-family:'Balsamiq Sans',sans-serif;letter-spacing:1px;color:var(--yak-muted)}
+html :is(.theme-menu summary,.mobile-menu summary){border:2px solid var(--yak-edge);border-radius:11px;background:var(--yak-panel);color:var(--yak-ink);box-shadow:0 3px 0 var(--yak-shadow)}
+html .header-actions .game-link{border:2px solid #8a641c;border-radius:11px;background:#ffd35b;color:#352a11!important;box-shadow:0 3px 0 #a77a27;font-family:'Grandstander',sans-serif;font-weight:800}
+html .header-actions .game-link:hover{background:#ffe17f}
+html :is(.theme-options,.topbar .mobile-menu nav){border:2px solid var(--yak-edge);border-radius:14px;background:var(--yak-panel);color:var(--yak-ink);box-shadow:0 5px 0 var(--yak-shadow)}
+html :is(.theme-options legend,.theme-option-copy small,.topbar .mobile-menu nav a){color:var(--yak-muted)}
+html .theme-option-copy{color:var(--yak-ink)}
+html :is(.theme-option:has(input:checked),.topbar .mobile-menu nav a.active){background:var(--yak-tint);border-color:var(--yak-edge);color:var(--yak-ink)}
+html .topbar .page-tabs{gap:8px;height:50px;scrollbar-color:var(--yak-edge) transparent}
+html .topbar .page-tabs a{margin:5px 0;padding:0 12px;border:0;border-radius:9px;color:var(--yak-muted);font-family:'Grandstander',sans-serif;font-weight:700}
+html .topbar .page-tabs a:hover{background:var(--yak-tint);color:var(--yak-ink)}
+html .topbar .page-tabs a.active{background:var(--yak-accent);color:#322a17;box-shadow:inset 0 -3px 0 #a97a2d}
+html .tabs-scroll{color:var(--yak-ink)}
+
+html .hero{position:relative;background:linear-gradient(90deg,rgba(13,52,37,.94) 0%,rgba(17,70,43,.83) 48%,rgba(12,48,37,.28) 100%),url('https://yakkamon.com/images/brand/meadow_backdrop.png') center 53%/cover;color:#fff}
+.hero-inner{min-height:500px;align-items:center;padding-top:68px;padding-bottom:62px}
+.hero h1{font-family:'Grandstander',sans-serif;font-weight:900;font-size:clamp(43px,5vw,68px);line-height:1.04;letter-spacing:-2px;text-shadow:0 4px 0 #152c20}
+html .hero h1 em{color:#ffdc70}
+html .hero .eyebrow{display:inline-flex;align-items:center;gap:6px;color:#edfadf;background:#214d38;border:1px solid #8db881;border-radius:99px;padding:8px 11px;letter-spacing:1px}
+.hero .status-dot{background:#b9e58b;margin:0}
+.hero-copy>p{max-width:470px;color:#f0f8e9;font-size:16px;line-height:1.7;text-shadow:0 2px 3px #102f20}
+.hero-button{gap:30px;background:#ffd459;color:#35280c;border:2px solid #493710;border-radius:12px;box-shadow:0 4px 0 #785a19;font-family:'Grandstander',sans-serif;font-size:14px;padding:15px 19px}
+.hero-button:hover{background:#ffe480;transform:translateY(-1px)}
+.hero-quick-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px;font-size:12px;font-weight:700;color:#eaf5dc}
+.hero-quick-links a{text-decoration:underline;text-underline-offset:4px}
+.hero-art{min-height:335px}.hero-sprite{width:205px;height:205px;image-rendering:pixelated;filter:drop-shadow(0 10px 0 #173d2780)}
+.orbit{width:300px;height:300px;border:2px dashed #e2f6bd80;background:#a8d3851a}.orbit-two{width:235px;height:235px;background:#b9dc9b30;border:2px solid #e8ffd450}
+.floating-tag{border:2px solid #425737;border-radius:10px;background:#fff9dd;color:#344a30;box-shadow:0 4px 0 #173d2780;font-family:'Grandstander',sans-serif}
+.hero-bottom{background:#143e2caa;color:#e5f4d8;border-top:1px solid #c6e7ad55}
+
+html :is(.section-heading h2,.about h2){font-family:'Grandstander',sans-serif;font-weight:900;letter-spacing:-1.3px;color:var(--yak-ink)}
+html .heading-dot{color:var(--yak-accent)}
+html :is(.section-heading p,.about p){color:var(--yak-muted)}
+html :is(.eyebrow,.collection-count,.results-line,.config-pool-note){color:var(--yak-muted)}
+html :is(.collection-count strong,.results-line strong){color:var(--yak-heading)}
+html :is(.search-box,.skill-search,.filters select,.skill-controls select){background:var(--yak-field);border:2px solid var(--yak-edge);border-radius:11px;color:var(--yak-ink);box-shadow:0 3px 0 var(--yak-shadow)}
+html :is(.search-box input,.skill-search input){color:var(--yak-ink)}
+html :is(.search-box input,.skill-search input)::placeholder{color:var(--yak-muted);opacity:1}
+html :is(.search-box kbd){border-color:var(--yak-edge);color:var(--yak-muted)}
+html :is(.creature-card,.lab-card,.lab-results,.level-input-card,.level-output,.level-breakdown,.tool-card,.empty-state,dialog){background:var(--yak-panel);border:2px solid var(--yak-edge);border-radius:14px;color:var(--yak-ink);box-shadow:0 4px 0 var(--yak-shadow)}
+html .creature-card:hover,html .creature-card:focus-visible{transform:translateY(-3px);box-shadow:0 7px 0 var(--yak-shadow)}
+.card-art{border-bottom:2px solid var(--yak-edge)}
+.card-art .sprite,.detail-sprite{image-rendering:pixelated}
+html :is(.card-title h3,.tool-card h3,.lab-result-heading h3,.level-input-card h3,.level-output h3,.roll-card-heading strong,.tool-list strong,.hunt-entries strong){color:var(--yak-ink)}
+html :is(.rarity,.tiny-note,.section-note,.skill-row span,.skill-meta small,.habitat-row span,.tool-muted,.tool-meta,.lab-source,.level-source,.lab-result-caption,.lab-card-note,.roll-intro,.roll-footnote,.roll-detail,.level-card-description,.level-result-note,.level-input-hint,.inventory-content){color:var(--yak-muted)}
+html :is(.lab-note,.level-note,.tool-note,.inventory-summary,.formula-warning){background:var(--yak-tint);border-left:4px solid var(--yak-edge);border-radius:10px;color:var(--yak-ink)}
+html :is(.lab-note strong,.level-note strong,.tool-note strong,.formula-warning strong){color:var(--yak-ink)}
+html :is(.lab-card,.level-fields,.tool-fields,.tool-controls,.inventory-grid) :is(input:not([type="radio"]):not([type="checkbox"]),select),html :is(.roll-scope-label select,.level-fields .level-role-option){background:var(--yak-field);border:2px solid var(--yak-edge);border-radius:9px;color:var(--yak-ink)}
+html :is(.lab-card label,.level-fields label,.level-role-choices legend,.tool-fields label,.tool-controls label,.inventory-grid label,.roll-scope-label,.level-role-option small){color:var(--yak-muted)}
+html :is(.roll-card,.charm-item,.level-milestones,.skill-method){background:var(--yak-field);border-color:var(--yak-edge);color:var(--yak-muted)}
+html :is(.tool-more,.detail-lab-button,.lab-badge,.close-button,.formula-close,.definition-examples button){background:var(--yak-field);border:2px solid var(--yak-edge);border-radius:9px;color:var(--yak-ink);box-shadow:0 3px 0 var(--yak-shadow)}
+html :is(.tool-more,.detail-lab-button,.definition-examples button):hover{background:var(--yak-tint)}
+html :is(.tool-details summary,.formula-source a,.level-source a,footer a){color:var(--yak-heading)}
+html :is(.comparison-table th,.comparison-table td,.level-breakdown-table th,.level-breakdown-table td,.detail-main>section+section,.habitat-row,.skill-row,.hunt-entries>div){border-color:var(--yak-edge)}
+html :is(.comparison-table td,.comparison-table th,.level-breakdown-table th,.level-breakdown-table td,.stat strong,.habitat-row strong,.skill-row strong){color:var(--yak-ink)}
+html :is(.roll-fill,.stat-track span){background:#8acb77}
+html :is(.roll-track,.stat-track){background:var(--yak-edge)}
+html :is(.archetype-list div,.tier-list div,.skill-count,.guaranteed-badge,.level-milestones span,.lab-letter){background:var(--yak-tint);color:var(--yak-ink)!important}
+html :is(.level-total-number,.charm-amount,.level-selection-info,.roll-row-top span,.comparison-table .leading-stat){color:var(--yak-heading)}
+html .about{background:var(--yak-tint)}
+html :is(footer,.footer-brand){color:var(--yak-muted)}
+html :is(button,a,input,select,summary):focus-visible{outline:3px solid var(--yak-accent);outline-offset:3px}
+@media(max-width:900px){
+  .topbar-inner{height:70px}
+  html .topbar .page-tabs{height:50px;gap:4px}
+  html .topbar .page-tabs a{min-height:40px;padding:0 10px}
+  .hero-inner{grid-template-columns:1fr 1fr;min-height:390px;padding-top:42px;padding-bottom:42px}
+  .hero-art{min-height:240px}.hero-sprite{width:155px;height:155px}.orbit{width:230px;height:230px}.orbit-two{width:180px;height:180px}
+}
+@media(max-width:600px){
+  .topbar-inner{height:62px}.brand-icon{width:32px!important;height:32px!important;font-size:22px!important;border-radius:10px!important}
+  html .brand{font-size:19px;gap:7px}.header-actions .game-link{min-height:44px}
+  .hero-inner{grid-template-columns:1fr;gap:5px;padding:40px 20px 28px}
+  .hero h1{font-size:clamp(38px,11vw,52px);letter-spacing:-1.5px}
+  .hero-copy>p{font-size:14px}.hero-art{min-height:205px}.hero-sprite{width:135px;height:135px}
+  .hero .orbit{width:190px;height:190px}.hero .orbit-two{width:145px;height:145px}
+  .hero .floating-tag{font-size:9px}.hero-bottom{gap:8px;font-size:9px}
+  html .topbar .page-tabs a{min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){.hero-button,.creature-card{transition:none!important;transform:none!important}}
+
+/* Apply the shared game-inspired surfaces after the legacy palette overrides. */
+html[data-palette] .topbar{background:var(--yak-nav);border-color:var(--yak-edge);box-shadow:0 4px 0 var(--yak-shadow)}
+html[data-palette] :is(.brand,.topbar .page-tabs a:hover){color:var(--yak-ink)}
+html[data-palette] .brand-accent{color:#a7d47c}
+html[data-palette="light"] .brand-accent,html[data-palette="sand"] .brand-accent{color:#45834e}
+html[data-palette] .brand-icon{color:#294a31}
+html[data-palette] .brand-hyphen,html[data-palette] .heading-dot{color:var(--yak-accent)}
+html[data-palette] .brand small,html[data-palette] .topbar .page-tabs a{color:var(--yak-muted)}
+html[data-palette] .topbar .page-tabs a.active{background:var(--yak-accent);color:#322a17;border:0}
+html[data-palette] :is(.theme-menu summary,.mobile-menu summary){background:var(--yak-panel);border-color:var(--yak-edge);color:var(--yak-ink)}
+html[data-palette] .header-actions .game-link{background:#ffd35b;border-color:#8a641c;color:#352a11!important}
+html[data-palette] :is(.theme-options,.topbar .mobile-menu nav){background:var(--yak-panel);border-color:var(--yak-edge)}
+html[data-palette] :is(.theme-options legend,.theme-option-copy small,.topbar .mobile-menu nav a){color:var(--yak-muted)}
+html[data-palette] .theme-option-copy{color:var(--yak-ink)}
+html[data-palette] :is(.theme-option:has(input:checked),.topbar .mobile-menu nav a.active){background:var(--yak-tint);border-color:var(--yak-edge);color:var(--yak-ink)}
+html[data-palette] .tabs-scroll{color:var(--yak-ink)}
+html[data-palette] .hero{background:linear-gradient(90deg,rgba(13,52,37,.94) 0%,rgba(17,70,43,.83) 48%,rgba(12,48,37,.28) 100%),url('https://yakkamon.com/images/brand/meadow_backdrop.png') center 53%/cover}
+html[data-palette="ocean"] .hero{background:linear-gradient(90deg,rgba(12,46,61,.96) 0%,rgba(19,77,91,.86) 48%,rgba(14,69,78,.4) 100%),url('https://yakkamon.com/images/brand/meadow_backdrop.png') center 53%/cover}
+html[data-palette] .hero h1 em{color:#ffdc70}
+html[data-palette] .hero .eyebrow{color:#edfadf}
+html[data-palette] :is(.section-heading h2,.about h2){color:var(--yak-ink)}
+html[data-palette] :is(.section-heading p,.about p,.eyebrow,.collection-count,.results-line,.config-pool-note){color:var(--yak-muted)}
+html[data-palette] :is(.collection-count strong,.results-line strong){color:var(--yak-heading)}
+html[data-palette] :is(.search-box,.skill-search,.filters select,.skill-controls select){background:var(--yak-field);border:2px solid var(--yak-edge);color:var(--yak-ink)}
+html[data-palette] :is(.search-box input,.skill-search input){color:var(--yak-ink)}
+html[data-palette] :is(.search-box input,.skill-search input)::placeholder{color:var(--yak-muted)}
+html[data-palette] :is(.creature-card,.lab-card,.lab-results,.level-input-card,.level-output,.level-breakdown,.tool-card,.empty-state,dialog){background:var(--yak-panel);border:2px solid var(--yak-edge);color:var(--yak-ink)}
+html[data-palette] :is(.card-title h3,.tool-card h3,.lab-result-heading h3,.level-input-card h3,.level-output h3,.roll-card-heading strong,.tool-list strong,.hunt-entries strong){color:var(--yak-ink)}
+html[data-palette] :is(.rarity,.tiny-note,.section-note,.skill-row span,.skill-meta small,.habitat-row span,.tool-muted,.tool-meta,.lab-source,.level-source,.lab-result-caption,.lab-card-note,.roll-intro,.roll-footnote,.roll-detail,.level-card-description,.level-result-note,.level-input-hint,.inventory-content){color:var(--yak-muted)}
+html[data-palette] :is(.lab-note,.level-note,.tool-note,.inventory-summary,.formula-warning){background:var(--yak-tint);border-color:var(--yak-edge);color:var(--yak-ink)}
+html[data-palette] :is(.lab-note strong,.level-note strong,.tool-note strong,.formula-warning strong){color:var(--yak-ink)}
+html[data-palette] :is(.lab-card,.level-fields,.tool-fields,.tool-controls,.inventory-grid) :is(input:not([type="radio"]):not([type="checkbox"]),select),html[data-palette] :is(.roll-scope-label select,.level-fields .level-role-option){background:var(--yak-field);border:2px solid var(--yak-edge);color:var(--yak-ink)}
+html[data-palette] .level-fields .level-role-option:has(input:checked){background:var(--yak-tint);border-color:var(--yak-heading)}
+html[data-palette] :is(.lab-card label,.level-fields label,.level-role-choices legend,.tool-fields label,.tool-controls label,.inventory-grid label,.roll-scope-label,.level-role-option small){color:var(--yak-muted)}
+html[data-palette] :is(.roll-card,.charm-item,.level-milestones,.skill-method){background:var(--yak-field);border-color:var(--yak-edge);color:var(--yak-muted)}
+html[data-palette] :is(.tool-more,.detail-lab-button,.lab-badge,.close-button,.formula-close,.definition-examples button){background:var(--yak-field);border:2px solid var(--yak-edge);color:var(--yak-ink)}
+html[data-palette] :is(.tool-details summary,.formula-source a,.level-source a,footer a){color:var(--yak-heading)}
+html[data-palette] :is(.comparison-table th,.comparison-table td,.level-breakdown-table th,.level-breakdown-table td,.detail-main>section+section,.habitat-row,.skill-row,.hunt-entries>div){border-color:var(--yak-edge)}
+html[data-palette] :is(.comparison-table td,.comparison-table th,.level-breakdown-table th,.level-breakdown-table td,.stat strong,.habitat-row strong,.skill-row strong){color:var(--yak-ink)}
+html[data-palette] :is(.roll-fill,.stat-track span){background:#8acb77}
+html[data-palette] :is(.roll-track,.stat-track){background:var(--yak-edge)}
+html[data-palette] :is(.archetype-list div,.tier-list div,.skill-count,.guaranteed-badge,.level-milestones span,.lab-letter){background:var(--yak-tint);color:var(--yak-ink)!important}
+html[data-palette] :is(.level-total-number,.charm-amount,.level-selection-info,.roll-row-top span,.comparison-table .leading-stat){color:var(--yak-heading)}
+html[data-palette] .about{background:var(--yak-tint)}
+html[data-palette] :is(footer,.footer-brand){color:var(--yak-muted)}

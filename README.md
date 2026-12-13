@@ -16,7 +16,7 @@ Use the header tabs to switch between Overview, Creatures, Stat Lab, Stat Checke
 
 On phones and tablets, **Browse** opens a touch-friendly menu containing every section; the tab row can still be swiped or navigated with its arrows. Forms, comparison tables, and detail sheets adapt to smaller screens.
 
-Forest dark mode is on by default. Use the theme chooser in the header to pick Forest, Meadow, Ocean, Twilight, or Sand; your choice is saved in your browser when local storage is available. Existing dark/light preferences remain supported.
+The interface takes inspiration from the game's meadow colors, chunky buttons, and playful panels. Ocean is the default for new visitors. Use the theme chooser in the header to pick Forest, Meadow, Ocean, Twilight, or Sand; your choice is saved in your browser when local storage is available. Existing dark/light preferences remain supported. The overview backdrop, like the creature sprites, is loaded from yakkamon.com and requires an internet connection.
 
 ## GitHub Pages
 
