@@ -244,4 +244,15 @@ html[data-custom-theme] footer,html[data-custom-theme] .footer-brand{color:var(-
 /* Preserve the original Meadow palette while improving secondary-text readability. */
 html[data-palette="light"] :is(.eyebrow,.tool-muted,.tool-meta,.tool-note,.lab-note,.level-note,.formula-warning,.section-note,.config-pool-note,.rarity,.lab-source,.level-source,.lab-result-caption,.lab-card-note,.roll-intro,.roll-footnote,.roll-detail,.level-card-description,.level-result-note,.level-input-hint,.inventory-content,.formula-intro,.formula-source,.formula-steps li,.skill-results-count){color:#536b59}
 html[data-palette="light"] :is(.section-heading p,.about p,.lab-card label,.level-fields label,.tool-fields label,.tool-controls label,.inventory-grid label,.roll-scope-label){color:#536b59}
+
+/* Glossary example buttons lead to a filtered skill explorer. */
+.definition-card .tool-muted{font-size:13px;line-height:1.65}
+.definition-examples{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:16px;font-size:11px;color:#71877a}
+.definition-examples button{border:1px solid #c9dbc6;border-radius:999px;background:#f1f6ee;color:#385542;font:700 11px 'DM Sans',sans-serif;padding:6px 10px;cursor:pointer}
+.definition-examples button:hover{background:#e2efde}
+.definition-examples button:focus-visible{outline:2px solid #5b9669;outline-offset:2px}
+html[data-theme="dark"] .definition-examples{color:#aec2b2}
+html[data-theme="dark"] .definition-examples button{background:#21372b;border-color:#4b6a50;color:#d4e8d2}
+html[data-theme="dark"] .definition-examples button:hover{background:#304b35}
+html[data-custom-theme] .definition-examples button{background:var(--theme-field);border-color:var(--theme-border);color:var(--theme-text)}
 .brand-hyphen{color:#9a6806}html[data-theme="dark"] .brand-hyphen{color:#f4c75e}

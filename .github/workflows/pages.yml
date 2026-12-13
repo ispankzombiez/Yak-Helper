@@ -27,7 +27,7 @@ jobs:
       - name: Prepare static website
         run: |
           mkdir -p _site
-          cp index.html styles.css app.js analytics.js lab.js level-cost.js level-planner.js stat-matcher.js stat-checker.js tools-views.js themes.js species-info.js yakkamon-catalog.json game-tools-data.json _site/
+          cp index.html styles.css app.js analytics.js lab.js level-cost.js level-planner.js stat-matcher.js stat-checker.js tools-views.js definitions.js themes.js species-info.js yakkamon-catalog.json game-tools-data.json _site/
       - name: Stamp asset URLs with the commit ID
         run: node scripts/stamp-assets.js _site "$GITHUB_SHA"
       - name: Upload Pages artifact

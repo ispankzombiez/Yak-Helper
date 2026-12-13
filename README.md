@@ -12,7 +12,7 @@ python -m http.server 8000
 
 Visit `http://localhost:8000`. No login or account data is used by this site. Creature sprites are loaded from yakkamon.com and require an internet connection.
 
-Use the header tabs to switch between Overview, Creatures, Stat Lab, Stat Checker, Level Calculator, Matchups, Farming, Skills, Hunting, and About. Each section has its own link (for example `#level-calculator`) and supports browser back/forward navigation. Navigation arrows appear when the tabs do not fit.
+Use the header tabs to switch between Overview, Creatures, Stat Lab, Stat Checker, Level Calculator, Matchups, Farming, Skills, Definitions, Hunting, and About. Each section has its own link (for example `#level-calculator`) and supports browser back/forward navigation. Navigation arrows appear when the tabs do not fit.
 
 On phones and tablets, **Browse** opens a touch-friendly menu containing every section; the tab row can still be swiped or navigated with its arrows. Forms, comparison tables, and detail sheets adapt to smaller screens.
 
@@ -39,6 +39,8 @@ The optional inventory planner lets users enter their own charm counts, reports 
 ## Reference tools
 
 `game-tools-data.json` is a December 6, 2026 snapshot of the client matchup classifications, farmer job unlocks, gathering nodes, and native hunting pools. Matchups use attack-versus-defender outcomes from `specials-BoKePKuK.js`: choose one type to see what its attacks are effective against and what attack types it is weak against. Farming lists type-based jobs and candidate work skills, not guaranteed assignments or productivity rankings. The Skill Explorer searches all catalog entries and candidate species pools; catalog bands and rarity are not individual roll odds.
+
+Definitions is a searchable glossary of battle effects, positioning, stats, and work terminology. It interprets the public battle client `main-bET3Kpww.js` and skill definitions `catalog-2G4Btqas.js` alongside the December 6 catalog; example buttons open a search in Skill Explorer. The battle code and catalog are different snapshots, and mechanics, special cases, and server-side behavior may change. The glossary explains shared concepts rather than duplicating every individual skill.
 
 The Hunting guide shows the client’s named native-zone pools, not an exhaustive spawn list or spawn probabilities. Scattered encounters, scripted finds, progression, time, special schedules, and server-side behavior may change availability. The older configured habitat pools remain separately labeled in the creature details.
 

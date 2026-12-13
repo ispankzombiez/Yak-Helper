@@ -4,6 +4,7 @@ import { setupLevelPlanner } from './level-planner.js';
 import { setupStatChecker } from './stat-checker.js';
 import { setupMatchups, setupFarmGuide, setupSkills, setupHunting } from './tools-views.js';
 import { THEMES, getTheme } from './themes.js';
+import { setupDefinitions } from './definitions.js';
 
 const $ = (selector) => document.querySelector(selector);
 const grid = $('#creature-grid');
@@ -14,7 +15,7 @@ let selectLabSpecies = () => {};
 let selectLevelSpecies = () => {};
 let selectCheckSpecies = () => {};
 
-const pages = ['overview', 'creatures', 'stat-lab', 'stat-checker', 'level-calculator', 'matchups', 'farming', 'skills', 'hunting', 'about'];
+const pages = ['overview', 'creatures', 'stat-lab', 'stat-checker', 'level-calculator', 'matchups', 'farming', 'skills', 'definitions', 'hunting', 'about'];
 function keepActiveTabVisible() {
   const nav = document.querySelector('.page-tabs');
   const activeLink = nav.querySelector('[aria-current="page"]');
@@ -222,6 +223,14 @@ async function init() {
     selectLevelSpecies = setupLevelPlanner(data, nameFor);
     selectCheckSpecies = setupStatChecker(data, nameFor);
     setupSkills(data, nameFor);
+    setupDefinitions((name) => {
+      const root = $('#skills-tool');
+      root.querySelectorAll('select').forEach((field) => { field.value = ''; });
+      const search = root.querySelector('#explore-search');
+      search.value = name;
+      search.dispatchEvent(new Event('input'));
+      navigateToPage('skills');
+    });
     try {
       const toolsResponse = await fetch('./game-tools-data.json');
       if (!toolsResponse.ok) throw new Error(`Reference data request failed (${toolsResponse.status})`);
