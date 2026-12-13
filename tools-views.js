@@ -11,20 +11,27 @@ export function matchupSummary(chart, selected) {
   };
 }
 
+export function matchupRows(chart) {
+  const types = Object.keys(chart).sort();
+  return types.map((type) => {
+    return {
+      type,
+      ...matchupSummary(chart, type),
+      resistedBy: types.filter((defender) => chart[type][defender] === 'RESIST'),
+      resists: types.filter((attacker) => chart[attacker][type] === 'RESIST')
+    };
+  });
+}
+
+export function renderMatchupChart(chart) {
+  const pill = (type) => `<span class="type-pill type-${esc(type)}"><i aria-hidden="true"></i>${esc(title(type))}</span>`;
+  const list = (items) => items.length ? `<ul class="matchup-chart-list">${items.map((type) => `<li>${pill(type)}</li>`).join('')}</ul>` : '<span class="matchup-none">None</span>';
+  const rows = matchupRows(chart).map(({ type, effectiveAgainst, resistedBy, weakAgainst, resists }) => `<tr><th scope="row">${pill(type)}</th><td data-label="Attacking · Strong against">${list(effectiveAgainst)}</td><td data-label="Attacking · Resisted by">${list(resistedBy)}</td><td data-label="Defending · Weak to">${list(weakAgainst)}</td><td data-label="Defending · Resists">${list(resists)}</td></tr>`).join('');
+  return `<div class="matchup-intro"><div><span class="eyebrow">HOW TO READ THE CHART</span><p>Each row is one type. <strong>Attacking</strong> columns show how its attacks affect defenders; <strong>Defending</strong> columns show which attack types it is weak to or resists.</p></div><span class="matchup-count">${Object.keys(chart).length} TYPES</span></div><div class="matchup-chart-wrap"><table class="matchup-chart"><caption class="sr-only">All type matchups, showing attacking strengths and resistances and defending weaknesses and resistances.</caption><thead><tr><th scope="col">Type</th><th scope="col"><span>Attacking</span>Strong against</th><th scope="col"><span>Attacking</span>Resisted by</th><th scope="col"><span>Defending</span>Weak to</th><th scope="col"><span>Defending</span>Resists</th></tr></thead><tbody>${rows}</tbody></table></div><p class="tool-note matchup-chart-note">For each direction, matchups not listed in either of its two columns are neutral. The chart shows single-type client outcomes; move effects and multiple types can change results.</p>`;
+}
+
 export function setupMatchups(game) {
-  const root = document.querySelector('#matchup-tool'), types = Object.keys(game.matchups).sort();
-  const options = types.map((type)=>`<option value="${esc(type)}">${esc(title(type))}</option>`).join('');
-  root.innerHTML = `<div class="tool-card matchup-selector"><div class="tool-fields"><label>Yakkamon or attack type<select id="matchup-type">${options}</select></label></div><p class="tool-muted">Select one type to see its outgoing strengths and incoming weaknesses.</p></div><div id="matchup-result" class="matchup-summary-grid" aria-live="polite"></div>`;
-  const typeField = root.querySelector('#matchup-type');
-  typeField.value = 'fire';
-  const renderTypes = (items) => items.length ? `<ul class="matchup-type-list">${items.map((type)=>`<li><span class="type-pill type-${esc(type)}"><i></i>${esc(title(type))}</span></li>`).join('')}</ul>` : '<p class="tool-muted">None listed.</p>';
-  function update() {
-    const selected = typeField.value;
-    const { effectiveAgainst, weakAgainst } = matchupSummary(game.matchups, selected);
-    root.querySelector('#matchup-result').innerHTML = `<article class="tool-card matchup-summary-card"><span class="eyebrow">WHEN ATTACKING</span><h3>Effective against</h3><p class="tool-muted">${esc(title(selected))}-type attacks are strong against these defenders.</p>${renderTypes(effectiveAgainst)}</article><article class="tool-card matchup-summary-card"><span class="eyebrow">WHEN DEFENDING</span><h3>Weak against</h3><p class="tool-muted">These attack types are strong against a ${esc(title(selected))}-type defender.</p>${renderTypes(weakAgainst)}</article>`;
-  }
-  typeField.addEventListener('change', update);
-  update();
+  document.querySelector('#matchup-tool').innerHTML = renderMatchupChart(game.matchups);
 }
 
 export function setupFarmGuide(data, game, nameFor) {

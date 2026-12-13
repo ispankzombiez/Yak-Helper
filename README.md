@@ -38,7 +38,7 @@ The optional inventory planner lets users enter their own charm counts, reports 
 
 ## Reference tools
 
-`game-tools-data.json` is a December 6, 2026 snapshot of the client matchup classifications, farmer job unlocks, gathering nodes, and native hunting pools. Matchups use attack-versus-defender outcomes from `specials-BoKePKuK.js`: choose one type to see what its attacks are effective against and what attack types it is weak against. Farming lists type-based jobs and candidate work skills, not guaranteed assignments or productivity rankings. The Skill Explorer searches all catalog entries and candidate species pools; catalog bands and rarity are not individual roll odds.
+`game-tools-data.json` is a December 6, 2026 snapshot of the client matchup classifications, farmer job unlocks, gathering nodes, and native hunting pools. The Matchups chart shows every type’s attacking strengths and resistances alongside its defensive weaknesses and resistances, using single-type attack-versus-defender outcomes from `specials-BoKePKuK.js`. Farming lists type-based jobs and candidate work skills, not guaranteed assignments or productivity rankings. The Skill Explorer searches all catalog entries and candidate species pools; catalog bands and rarity are not individual roll odds.
 
 Definitions is a searchable glossary of battle effects, positioning, stats, and work terminology. It interprets the public battle client `main-bET3Kpww.js` and skill definitions `catalog-2G4Btqas.js` alongside the December 6 catalog; example buttons open a search in Skill Explorer. The battle code and catalog are different snapshots, and mechanics, special cases, and server-side behavior may change. The glossary explains shared concepts rather than duplicating every individual skill.
 

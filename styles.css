@@ -410,3 +410,42 @@ html[data-palette] :is(.archetype-list div,.tier-list div,.skill-count,.guarante
 html[data-palette] :is(.level-total-number,.charm-amount,.level-selection-info,.roll-row-top span,.comparison-table .leading-stat){color:var(--yak-heading)}
 html[data-palette] .about{background:var(--yak-tint)}
 html[data-palette] :is(footer,.footer-brand){color:var(--yak-muted)}
+
+/* Type matchups: a readable table on wide screens, labeled cards on phones. */
+.matchup-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 20px;background:var(--yak-tint);border:2px solid var(--yak-edge);border-radius:14px;color:var(--yak-ink)}
+.matchup-intro p{max-width:760px;margin-top:7px;font-size:13px;line-height:1.55}
+.matchup-count{flex:none;padding:7px 10px;border:1px solid var(--yak-edge);border-radius:99px;color:var(--yak-ink);font:800 10px 'Grandstander',sans-serif;letter-spacing:.5px;white-space:nowrap}
+.matchup-chart-wrap{min-width:0;overflow:hidden;border:2px solid var(--yak-edge);border-radius:14px;background:var(--yak-panel);box-shadow:0 4px 0 var(--yak-shadow)}
+.matchup-chart{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;color:var(--yak-ink)}
+.matchup-chart th,.matchup-chart td{padding:14px 12px;vertical-align:top}
+.matchup-chart thead{background:var(--yak-field)}
+.matchup-chart thead th{color:var(--yak-ink);font:800 13px 'Grandstander',sans-serif;line-height:1.3}
+.matchup-chart thead th span{display:block;margin-bottom:5px;color:var(--yak-muted);font:700 10px 'Balsamiq Sans',sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.matchup-chart thead th:first-child{width:13%;vertical-align:bottom}
+.matchup-chart thead th:nth-child(4),.matchup-chart tbody td:nth-child(4){border-left:2px solid var(--yak-edge)}
+.matchup-chart tbody tr{border-top:1px solid var(--yak-edge)}
+.matchup-chart tbody th{vertical-align:top}
+.matchup-chart tbody th .type-pill{font-size:12px;padding:7px 9px}
+.matchup-chart-list{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.matchup-chart-list .type-pill{font-size:12px;padding:6px 8px;line-height:1.2}
+.matchup-chart-list .type-pill i{width:6px;height:6px}
+.matchup-none{font-size:12px;color:var(--yak-muted)}
+.matchup-chart-note{margin:0}
+@media(max-width:900px){
+  .matchup-chart-wrap{overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none}
+  .matchup-chart,.matchup-chart tbody{display:block}
+  .matchup-chart thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .matchup-chart tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .matchup-chart tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:2px solid var(--yak-edge);border-radius:14px;overflow:hidden;background:var(--yak-panel);box-shadow:0 4px 0 var(--yak-shadow)}
+  .matchup-chart tbody th{grid-column:1/-1;padding:12px 14px;background:var(--yak-field);border-bottom:1px solid var(--yak-edge)}
+  .matchup-chart tbody td{min-width:0;padding:12px 14px}
+  .matchup-chart tbody td::before{content:attr(data-label);display:block;margin-bottom:8px;color:var(--yak-muted);font-size:10px;font-weight:700;line-height:1.35}
+  .matchup-chart tbody td:nth-child(4){border-left:0;border-top:1px solid var(--yak-edge)}
+  .matchup-chart tbody td:nth-child(5){border-top:1px solid var(--yak-edge)}
+}
+@media(max-width:600px){
+  .matchup-intro{align-items:flex-start;padding:15px}
+  .matchup-intro p{font-size:12px}
+  .matchup-count{font-size:9px}
+  .matchup-chart tbody{grid-template-columns:1fr}
+}
